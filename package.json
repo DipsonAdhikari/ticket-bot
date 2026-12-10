@@ -1,0 +1,16 @@
+{
+  "name": "ticket-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord ticket bot that runs for free on Vercel (HTTP interactions, no always-on server).",
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "register": "node --env-file=.env scripts/register-commands.js"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.12.2"
+  }
+}
