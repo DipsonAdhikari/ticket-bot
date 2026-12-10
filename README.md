@@ -3,8 +3,9 @@
 A Discord ticket bot that runs **for free on Vercel**. There's no always-on server: Discord sends every button click and slash command to the bot's web address, and the bot answers.
 
 ## Features
-- **Ticket panel:** staff post a message with an **🎫 Open a ticket** button.
-- **A short form:** members say what they need, and the bot creates a **private channel** that only they and the staff can see.
+- **Works in many servers:** each one picks its own staff role, log channel and category with `/setup`.
+- **Ticket panel:** staff post a message with a dropdown of ticket types. Edit them in `lib/ticket-types.js`.
+- **Private channels:** members pick a type, and the bot creates a channel that only they and the staff can see.
 - **One open ticket per member,** so nobody spams tickets.
 - **🙋 Claim:** a staff member takes the ticket, and everyone can see who's handling it.
 - **🔒 Close** (with a confirm step): the bot saves an **HTML transcript** that looks like Discord, posts a summary and the transcript in your log channel, DMs a copy to the member, then deletes the channel.
@@ -23,6 +24,8 @@ Member clicks a button ──► Discord ──POST──► https://your-bot.ve
 |---|---|
 | `api/interactions.js` | The web address Discord calls. It checks the signature and passes the request on. |
 | `lib/tickets.js` | All the ticket features: panel, open, claim, close, add and remove. |
+| `lib/ticket-types.js` | The ticket types in the dropdown and the embeds each one posts. |
+| `lib/settings.js` | Saves and loads each server's settings. |
 | `lib/discord.js` | A small helper for Discord's REST API, plus the settings. |
 | `lib/transcript.js` | Builds the HTML transcript. |
 | `scripts/register-commands.js` | Tells Discord about the slash commands. |
@@ -59,6 +62,8 @@ That gives the bot: Manage Channels, Manage Roles, View Channels, Send Messages,
 
 To copy an ID, turn on Discord **Settings → Advanced → Developer Mode**, then right-click a role, channel or category and choose **Copy ID**.
 
+To let other servers use the bot, it needs a database for their settings: in your Vercel project, open **Storage**, create an **Upstash Redis** database (there's a free plan), connect it to the project, then **redeploy**. The three ID variables above only apply to your own server.
+
 ### 4. Connect Discord to the bot
 1. In the Developer Portal, on **General Information**, set the **Interactions Endpoint URL** to:
    `https://YOUR-PROJECT.vercel.app/api/interactions`
@@ -70,11 +75,14 @@ cp .env.example .env     # then fill in DISCORD_APP_ID, DISCORD_TOKEN and GUILD_
 npm install
 npm run register
 ```
-With `GUILD_ID` set, the commands appear in your server instantly.
+The commands work in every server the bot is in.
 
 ### 6. Use it
 1. In your support channel, run `/ticket-panel`. You can add a custom `title` and `message`.
-2. Members click **Open a ticket**.
+2. Members choose a ticket type.
+
+### 7. Share it with other servers
+Send people the invite link from step 2. In their server, someone with **Manage Server** runs `/setup`, then `/ticket-panel`.
 
 Make sure the bot's role can see and post in the panel channel and the log channel.
 
