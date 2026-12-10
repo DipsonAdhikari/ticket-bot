@@ -51,6 +51,23 @@ const commands = [
     contexts: [0],
     options: [{ type: 6, name: "user", description: "Who to remove", required: true }],
   },
+  {
+    name: "rename",
+    description: "Rename this ticket (staff)",
+    contexts: [0],
+    options: [{ type: 3, name: "name", description: "The new channel name", required: true, max_length: 100 }],
+  },
+  {
+    name: "blacklist",
+    description: "Choose who can't open tickets (staff)",
+    contexts: [0],
+    options: [
+      { type: 1, name: "add", description: "Stop someone from opening tickets", options: [{ type: 6, name: "user", description: "Who to block", required: true }] },
+      { type: 1, name: "remove", description: "Let someone open tickets again", options: [{ type: 6, name: "user", description: "Who to unblock", required: true }] },
+      { type: 1, name: "list", description: "See who can't open tickets" },
+    ],
+  },
+  { name: "stats", description: "See ticket numbers, ratings and top staff (staff)", contexts: [0] },
 ];
 
 const app = `https://discord.com/api/v10/applications/${DISCORD_APP_ID}`;

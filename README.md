@@ -7,11 +7,15 @@ A Discord ticket bot that runs **for free on Vercel**. There's no always-on serv
 - **Ticket panel:** staff post a message with a dropdown of ticket types.
 - **`/customize`:** each server edits its own panel, ticket types, embeds, colour, and the staff role and category of each type, with a live preview.
 - **Private channels:** members pick a type, and the bot creates a channel that only they and the staff can see.
-- **One open ticket per member,** so nobody spams tickets.
-- **🙋 Claim:** a staff member takes the ticket, and everyone can see who's handling it.
+- **A ticket limit:** one open ticket per member, or up to five if you change it in `/customize`.
+- **`/blacklist`:** stop certain people from opening tickets.
+- **🙋 Claim:** a staff member takes the ticket, and everyone can see who's handling it. **Unclaim** hands it back.
 - **🔒 Close** (with a confirm step): the bot saves an **HTML transcript** that looks like Discord, posts a summary and the transcript in your log channel, DMs a copy to the member, then deletes the channel.
 - **`/add` and `/remove`:** bring other members into a ticket, or take them out.
-- **`/close`:** works as well as the button.
+- **`/close`:** works as well as the button. You can give a reason, which the member sees too.
+- **Star ratings:** members can rate the help they got, in the same DM as their transcript.
+- **`/stats`:** tickets opened and closed, the average rating, and who handles the most.
+- **`/rename`:** give a ticket channel a clearer name.
 
 ## How it works
 ```
