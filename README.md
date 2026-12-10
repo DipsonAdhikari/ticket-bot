@@ -4,7 +4,8 @@ A Discord ticket bot that runs **for free on Vercel**. There's no always-on serv
 
 ## Features
 - **Works in many servers:** each one picks its own staff role, log channel and category with `/setup`.
-- **Ticket panel:** staff post a message with a dropdown of ticket types. Edit them in `lib/ticket-types.js`.
+- **Ticket panel:** staff post a message with a dropdown of ticket types.
+- **`/customize`:** each server edits its own panel, ticket types, embeds, colour, and the staff role and category of each type, with a live preview.
 - **Private channels:** members pick a type, and the bot creates a channel that only they and the staff can see.
 - **One open ticket per member,** so nobody spams tickets.
 - **🙋 Claim:** a staff member takes the ticket, and everyone can see who's handling it.
@@ -24,7 +25,8 @@ Member clicks a button ──► Discord ──POST──► https://your-bot.ve
 |---|---|
 | `api/interactions.js` | The web address Discord calls. It checks the signature and passes the request on. |
 | `lib/tickets.js` | All the ticket features: panel, open, claim, close, add and remove. |
-| `lib/ticket-types.js` | The ticket types in the dropdown and the embeds each one posts. |
+| `lib/ticket-types.js` | The original ticket types that every server starts with. |
+| `lib/customize.js` | The `/customize` editor. |
 | `lib/settings.js` | Saves and loads each server's settings. |
 | `lib/discord.js` | A small helper for Discord's REST API, plus the settings. |
 | `lib/transcript.js` | Builds the HTML transcript. |
@@ -82,7 +84,7 @@ The commands work in every server the bot is in.
 2. Members choose a ticket type.
 
 ### 7. Share it with other servers
-Send people the invite link from step 2. In their server, someone with **Manage Server** runs `/setup`, then `/ticket-panel`.
+Send people the invite link from step 2. In their server, someone with **Manage Server** runs `/setup`, then `/customize` to change the ticket types, then `/ticket-panel`.
 
 Make sure the bot's role can see and post in the panel channel and the log channel.
 

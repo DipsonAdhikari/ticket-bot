@@ -23,6 +23,12 @@ const commands = [
     ],
   },
   {
+    name: "customize",
+    description: "Change the panel, ticket types and their embeds in this server",
+    default_member_permissions: MANAGE_GUILD,
+    contexts: [0],
+  },
+  {
     name: "ticket-panel",
     description: "Post the 'Open a ticket' panel in this channel",
     default_member_permissions: MANAGE_GUILD,
